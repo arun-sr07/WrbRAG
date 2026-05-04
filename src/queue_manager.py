@@ -13,12 +13,18 @@ class QueueManager:
     
     def connect(self):
         if self.client is None:
-            self.client = redis.Redis(
-                host=self.host,
-                port=self.port,
-                db=self.db,
-                decode_responses=True
-            )
+            if config.REDIS_URL:
+                self.client = redis.Redis.from_url(
+                    config.REDIS_URL,
+                    decode_responses=True
+                )
+            else:
+                self.client = redis.Redis(
+                    host=self.host,
+                    port=self.port,
+                    db=self.db,
+                    decode_responses=True
+                )
     
     def enqueue(self, job_data: Dict):
         self.connect()

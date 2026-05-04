@@ -14,7 +14,13 @@ class VectorStore:
     
     def connect(self):
         if self.client is None:
-            self.client = QdrantClient(host=self.host, port=self.port)
+            if config.QDRANT_URL:
+                self.client = QdrantClient(
+                    url=config.QDRANT_URL,
+                    api_key=config.QDRANT_API_KEY
+                )
+            else:
+                self.client = QdrantClient(host=self.host, port=self.port)
             self._ensure_collection()
     
     def _ensure_collection(self):
