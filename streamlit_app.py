@@ -2,9 +2,10 @@ import streamlit as st
 import requests
 import json
 import time
+import os
 from datetime import datetime
 
-API_BASE_URL = "http://localhost:5000"
+API_BASE_URL = os.environ.get("API_BASE_URL", "http://localhost:5000")
 
 st.set_page_config(
     page_title="RAG System - Knowledge Base",
@@ -247,5 +248,5 @@ This application uses Retrieval-Augmented Generation (RAG) to:
 """)
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("**API Endpoint:** `http://localhost:5000`")
+st.sidebar.markdown(f"**API Endpoint:** `{API_BASE_URL}`")
 st.sidebar.markdown("**Version:** 1.0.0")
